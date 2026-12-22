@@ -30,7 +30,7 @@
     },
     "scripts": {
         "build": "jlpm build:css && jlpm build:lib && jlpm build:labextension:dev",
-        "build:css": "python generate_css.py",
+        "build:css": "node -e \"const { execFileSync } = require('child_process'); const candidates = process.env.PYTHON ? [process.env.PYTHON] : process.platform === 'win32' ? ['python'] : ['python3', 'python']; for (const py of candidates) { try { execFileSync(py, ['generate_css.py'], { stdio: 'inherit' }); process.exit(0); } catch (err) { if (err.code !== 'ENOENT') process.exit(err.status || 1); } } console.error('Could not find a Python interpreter to run generate_css.py'); process.exit(1);\"",
         "build:labextension": "jupyter labextension build .",
         "build:labextension:dev": "jupyter labextension build --development True .",
         "build:lib": "tsc",
