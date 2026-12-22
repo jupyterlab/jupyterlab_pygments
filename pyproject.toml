@@ -63,6 +63,8 @@ exclude = [
 [tool.hatch.build.hooks.version]
 path = "jupyterlab_pygments/_version.py"
 
+[tool.hatch.build.hooks.custom]
+
 [tool.hatch.build.hooks.jupyter-builder]
 dependencies = [
     "hatch-jupyter-builder>=0.5",
